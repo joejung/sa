@@ -1,0 +1,9 @@
+playwright
+fastapi
+uvicorn
+jinja2
+python-dotenv
+streamlit
+yfinance
+plotly
+pandas
