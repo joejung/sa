@@ -27,6 +27,11 @@
                 "-y", "@modelcontextprotocol/server-sequential-thinking"
             ],
             "env": {}
+        },
+        "atlassian": {
+            "command": "npx",
+            "args": ["-y", "mcp-remote"],
+            "env": {}
         }
     }
 }

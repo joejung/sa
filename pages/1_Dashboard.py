@@ -107,6 +107,8 @@ with chart_col:
             height=280, showlegend=False,
         )
         st.plotly_chart(fig_perf, use_container_width=True)
+    else:
+        st.warning("Historical data proxy (SPY) unavailable. Chart cannot be rendered.")
 
 with alloc_col:
     st.markdown('<div class="section-header">Allocation</div>', unsafe_allow_html=True)

@@ -8,3 +8,7 @@ streamlit
 yfinance
 plotly
 pandas
+pydantic
+filelock
+pytest
+pytest-asyncio

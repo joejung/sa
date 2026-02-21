@@ -1,0 +1,504 @@
+2026-02-22 01:07:29 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:08:19 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:08:51 | ERROR    | data.market_data | Failed to fetch quote for AAPL
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\data\market_data.py", line 37, in get_quote
+    "week52_high":    info.fifty_two_week_high,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'FastInfo' object has no attribute 'fifty_two_week_high'
+2026-02-22 01:09:21 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:09:25 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:10:09 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:10:12 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:10:14 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:10:18 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:10:18 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:10:19 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:10:31 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:10:31 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 103, in _copy
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:10:31 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:10:34 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:10:34 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 82, in _login
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:10:34 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:10:46 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:10:46 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 82, in _login
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:10:46 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:10:55 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:11:03 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:11:32 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:11:32 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:11:33 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:11:45 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:12:44 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:12:45 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:12:46 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:12:49 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:12:51 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:12:55 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:12:55 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 82, in _login
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:12:55 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:13:06 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:13:06 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 103, in _copy
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:13:06 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:13:19 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:13:20 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:13:21 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:13:22 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:13:24 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:13:24 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 103, in _copy
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:13:24 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:13:27 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:13:32 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:13:35 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:13:52 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:14:00 | ERROR    | data.market_data | Failed to fetch quote for AAPL
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\data\market_data.py", line 37, in get_quote
+    "week52_high":    info.fifty_two_week_high,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'FastInfo' object has no attribute 'fifty_two_week_high'
+2026-02-22 01:14:03 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:14:10 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:14:11 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:14:11 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:14:11 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:14:20 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:14:21 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:14:33 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:14:39 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:14:42 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:14:43 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:14:44 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:14:47 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:14:48 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:14:51 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:14:54 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:14:55 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:14:59 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:15:08 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:15:11 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:15:13 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:15:15 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:15:17 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:16:40 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:16:59 | ERROR    | data.market_data | Failed to fetch quote for AAPL
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\data\market_data.py", line 37, in get_quote
+    "week52_high":    info.fifty_two_week_high,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'FastInfo' object has no attribute 'fifty_two_week_high'
+2026-02-22 01:17:27 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:17:29 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:17:32 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:17:32 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 82, in _login
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:17:32 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:17:38 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:17:38 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 103, in _copy
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:17:38 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:17:45 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:17:50 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:17:50 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:18:03 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:18:49 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:18:54 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:18:55 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:18:55 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:20:04 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:20:08 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:21:19 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:21:21 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:21:23 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:21:24 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:21:25 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:21:25 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 82, in _login
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:21:25 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:21:31 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:21:31 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 103, in _copy
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:21:31 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:21:35 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:28:21 | ERROR    | data.market_data | Failed to fetch quote for AAPL
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\data\market_data.py", line 37, in get_quote
+    "week52_high":    info.fifty_two_week_high,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'FastInfo' object has no attribute 'fifty_two_week_high'
+2026-02-22 01:28:24 | ERROR    | data.market_data | Bulk quote fetch failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\data\market_data.py", line 120, in get_bulk_quotes
+    data = yf.download(
+        tickers, period="2d", interval="1d",
+        progress=False, auto_adjust=True, group_by="ticker"
+    )
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\yfinance\utils.py", line 92, in wrapper
+    result = func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\yfinance\multi.py", line 136, in download
+    if utils.is_isin(ticker):
+       ~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\yfinance\utils.py", line 174, in is_isin
+    return bool(_re.match("^([A-Z]{2})([A-Z0-9]{9})([0-9])$", string))
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\re\__init__.py", line 167, in match
+    return _compile(pattern, flags).match(string)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: expected string or bytes-like object, got 'WatchlistEntry'
+2026-02-22 01:28:24 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:28:27 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:28:28 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:28:31 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:28:31 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 82, in _login
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:28:31 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:28:33 | INFO     | automation | Starting browser (stealth mode)
+2026-02-22 01:28:33 | ERROR    | __main__ | Async task failed
+Traceback (most recent call last):
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 57, in _target
+    result["out"] = loop.run_until_complete(coro)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 103, in _copy
+    await sa.start_browser(headless=False)
+  File "D:\WORK\sahelper\automation.py", line 84, in start_browser
+    self._log("Starting browser (stealth mode)")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\automation.py", line 53, in _log
+    self._log_fn(f"[INFO] {msg}")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\WORK\sahelper\pages\5_SA_Sync.py", line 45, in _append_log
+    log_container.code("\n".join(_log_lines[-30:]), language="bash")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\metrics_util.py", line 532, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\elements\code.py", line 149, in code
+    return self.dg._enqueue("code", code_proto, layout_config=layout_config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\delta_generator.py", line 524, in _enqueue
+    _enqueue_message(msg)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\JNI-MP\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\scriptrunner_utils\script_run_context.py", line 272, in enqueue_message
+    raise NoSessionContext()
+streamlit.errors.NoSessionContext
+2026-02-22 01:28:33 | INFO     | __main__ | SA Sync page loaded
+2026-02-22 01:28:36 | INFO     | __main__ | SAHelper Pro home page loaded
+2026-02-22 01:30:41 | INFO     | __main__ | Watchlist rendered: 8 tickers
+2026-02-22 01:30:44 | INFO     | __main__ | Portfolio Manager page loaded
+2026-02-22 01:30:45 | INFO     | __main__ | SA Sync page loaded

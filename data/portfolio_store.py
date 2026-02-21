@@ -1,6 +1,6 @@
 """
 data/portfolio_store.py — Load, save, and compute P&L for portfolio positions.
-Positions are persisted as portfolio.json.
+Positions are persisted as portfolio.json with atomic file locking.
 """
 import json
 import logging
@@ -9,12 +9,15 @@ from pathlib import Path
 from typing import Optional
 
 import pandas as pd
+from filelock import FileLock, Timeout
 
 from config import PORTFOLIO_FILE
+from data.models import PortfolioPosition
 
 logger = logging.getLogger(__name__)
 
 _PORTFOLIO_PATH = Path(PORTFOLIO_FILE)
+_LOCK_PATH = _PORTFOLIO_PATH.with_suffix(".json.lock")
 
 
 def _ensure_file() -> None:
@@ -22,24 +25,31 @@ def _ensure_file() -> None:
         _PORTFOLIO_PATH.write_text("[]", encoding="utf-8")
 
 
-def load_portfolio() -> list[dict]:
-    """Load all positions from portfolio.json. Returns list of position dicts."""
+def load_portfolio() -> list[PortfolioPosition]:
+    """Load all positions from portfolio.json safely. Returns list of Pydantic models."""
     _ensure_file()
+    lock = FileLock(_LOCK_PATH, timeout=5)
     try:
-        raw = json.loads(_PORTFOLIO_PATH.read_text(encoding="utf-8"))
-        return raw if isinstance(raw, list) else []
+        with lock:
+            raw = json.loads(_PORTFOLIO_PATH.read_text(encoding="utf-8"))
+            if not isinstance(raw, list):
+                return []
+            return [PortfolioPosition.model_validate(p) for p in raw]
     except Exception:
         logger.error("Failed to load portfolio", exc_info=True)
         return []
 
 
-def save_portfolio(positions: list[dict]) -> None:
-    """Persist positions list to portfolio.json."""
+def save_portfolio(positions: list[PortfolioPosition]) -> None:
+    """Persist Pydantic models to portfolio.json securely via lock."""
+    lock = FileLock(_LOCK_PATH, timeout=5)
     try:
-        _PORTFOLIO_PATH.write_text(
-            json.dumps(positions, indent=2, default=str),
-            encoding="utf-8"
-        )
+        data = [p.model_dump() for p in positions]
+        with lock:
+            _PORTFOLIO_PATH.write_text(
+                json.dumps(data, indent=2, default=str),
+                encoding="utf-8"
+            )
         logger.info("Portfolio saved: %d positions", len(positions))
     except Exception:
         logger.error("Failed to save portfolio", exc_info=True)
@@ -51,27 +61,29 @@ def add_position(
     purchase_date: date,
     cost_basis: float,
 ) -> bool:
-    """
-    Add a new position to the portfolio.
-    Returns True on success, False on error.
-    """
-    positions = load_portfolio()
-    positions.append({
-        "ticker":        ticker.upper().strip(),
-        "shares":        shares,
-        "purchase_date": str(purchase_date),
-        "cost_basis":    cost_basis,
-    })
-    save_portfolio(positions)
-    logger.info("Added position: %s x%.2f @ $%.2f", ticker, shares, cost_basis)
-    return True
+    """Add a new position to the portfolio. Returns True on success."""
+    try:
+        pos = PortfolioPosition(
+            ticker=ticker.upper().strip(),
+            shares=shares,
+            purchase_date=str(purchase_date),
+            cost_basis=cost_basis
+        )
+        positions = load_portfolio()
+        positions.append(pos)
+        save_portfolio(positions)
+        logger.info("Added position: %s x%.2f @ $%.2f", pos.ticker, pos.shares, pos.cost_basis)
+        return True
+    except Exception:
+        logger.error("Failed to add position: %s", ticker, exc_info=True)
+        return False
 
 
 def remove_position(ticker: str) -> bool:
     """Remove all positions for the given ticker. Returns True if removed."""
     positions = load_portfolio()
     original_len = len(positions)
-    positions = [p for p in positions if p.get("ticker", "").upper() != ticker.upper()]
+    positions = [p for p in positions if p.ticker.upper() != ticker.upper()]
     if len(positions) == original_len:
         logger.warning("No position found for %s to remove", ticker)
         return False
@@ -80,33 +92,24 @@ def remove_position(ticker: str) -> bool:
     return True
 
 
-def get_pnl(positions: list[dict], live_prices: dict[str, float]) -> pd.DataFrame:
+def get_pnl(positions: list[PortfolioPosition], live_prices: dict[str, float]) -> pd.DataFrame:
     """
     Compute unrealized P&L for all positions.
-
-    Args:
-        positions: list of position dicts from load_portfolio()
-        live_prices: dict mapping ticker → current price
-
-    Returns:
-        DataFrame with columns: ticker, shares, cost_basis, current_price,
-                                  total_cost, current_value, pnl, pnl_pct
+    Returns DataFrame: ticker, shares, cost_basis, current_price, total_cost, current_value, pnl, pnl_pct
     """
     rows = []
     for pos in positions:
-        ticker = pos.get("ticker", "")
-        shares = float(pos.get("shares", 0))
-        cost = float(pos.get("cost_basis", 0))
-        price = live_prices.get(ticker, 0.0)
-        total_cost = shares * cost
-        current_value = shares * price
+        price = live_prices.get(pos.ticker, 0.0)
+        total_cost = pos.shares * pos.cost_basis
+        current_value = pos.shares * price
         pnl = current_value - total_cost
         pnl_pct = (pnl / total_cost * 100) if total_cost > 0 else 0.0
+        
         rows.append({
-            "ticker":         ticker,
-            "shares":         shares,
-            "cost_basis":     cost,
-            "purchase_date":  pos.get("purchase_date", ""),
+            "ticker":         pos.ticker,
+            "shares":         pos.shares,
+            "cost_basis":     pos.cost_basis,
+            "purchase_date":  pos.purchase_date,
             "current_price":  price,
             "total_cost":     total_cost,
             "current_value":  current_value,
@@ -117,10 +120,7 @@ def get_pnl(positions: list[dict], live_prices: dict[str, float]) -> pd.DataFram
 
 
 def migrate_from_csv(csv_path: str = "stocks.csv") -> int:
-    """
-    One-time migration: read old stocks.csv and add entries to portfolio.json.
-    Returns number of rows migrated.
-    """
+    """One-time migration: read old stocks.csv and add entries to portfolio.json."""
     csv_file = Path(csv_path)
     if not csv_file.exists():
         return 0

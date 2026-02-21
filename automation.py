@@ -90,11 +90,16 @@ class SeekingAlphaAutomation:
         # Randomise viewport slightly so fingerprint varies
         width  = 1280 + random.randint(-40, 40)
         height = 720  + random.randint(-20, 20)
+        
+        # Load optional proxy from environment
+        proxy_url = os.environ.get("SA_PROXY_URL")
+        proxy_settings = {"server": proxy_url} if proxy_url else None
 
         self.browser_context = await self.playwright.chromium.launch_persistent_context(
             user_data_dir,
             headless=headless,
             viewport={"width": width, "height": height},
+            proxy=proxy_settings,
             user_agent=(
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                 "AppleWebKit/537.36 (KHTML, like Gecko) "

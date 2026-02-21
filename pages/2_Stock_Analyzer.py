@@ -87,17 +87,23 @@ tab_chart, tab_fundamentals, tab_financials, tab_news, tab_add = st.tabs(
 
 # ── Chart Tab ─────────────────────────────────────────────────────────────────
 with tab_chart:
-    chart_col_opts, _ = st.columns([3, 1])
-    with chart_col_opts:
-        chart_type = st.radio("Chart Type", ["Candle", "Line"], horizontal=True, key="chart_type")
-        show_mas   = st.multiselect("Moving Averages", [20, 50, 200], default=[20, 50], key="mas")
-    fig = build_price_chart(
-        hist, ticker,
-        show_volume=True,
-        ma_windows=show_mas,
-        chart_type="candle" if chart_type == "Candle" else "line",
-    )
-    st.plotly_chart(fig, use_container_width=True)
+    if hist is None or hist.empty:
+        st.warning(f"No historical chart data available for {ticker}.")
+    else:
+        chart_col_opts, _ = st.columns([3, 1])
+        with chart_col_opts:
+            chart_type = st.radio("Chart Type", ["Candle", "Line"], horizontal=True, key="chart_type")
+            show_mas   = st.multiselect("Moving Averages", [20, 50, 200], default=[20, 50], key="mas")
+        try:
+            fig = build_price_chart(
+                hist, ticker,
+                show_volume=True,
+                ma_windows=show_mas,
+                chart_type="candle" if chart_type == "Candle" else "line",
+            )
+            st.plotly_chart(fig, use_container_width=True)
+        except Exception as e:
+            st.error(f"Error rendering chart: {str(e)}")
 
 # ── Fundamentals Tab ──────────────────────────────────────────────────────────
 with tab_fundamentals:
